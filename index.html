@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>الحجز مع د. أحمد عماد</title>
+<meta name="theme-color" content="#3ddc97">
+<link rel="icon" href="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/6a2e019efda9df4edf755681/sh_1781399992362.png" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{
+  --top:#008069;--bg:#efeae2;--in:#ffffff;--out:#d9fdd3;--txt:#111b21;--mut:#667781;
+  --line:#e9edef;--acc:#00a884;--tick:#53bdeb;--field:#ffffff;--bar:#f0f2f5;--page:#e5ddd5;
+  --shadow:0 1px .5px rgba(11,20,26,.13);
+}
+html.dark{
+  --top:#202c33;--bg:#0b141a;--in:#202c33;--out:#005c4b;--txt:#e9edef;--mut:#8696a0;
+  --line:#2a3942;--acc:#00a884;--tick:#53bdeb;--field:#2a3942;--bar:#202c33;--page:#0b141a;
+  --shadow:0 1px .5px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:'Cairo',system-ui,Tahoma,sans-serif;background:var(--page);color:var(--txt);line-height:1.6;display:block;padding:0;position:fixed;inset:0}
+button{font:inherit}
+@media(min-width:560px){body{padding:18px;background:#dfe5e7}}
+html.dark body{background:#0b141a}
+@media(min-width:560px){html.dark body{background:#0d1418}}
+
+.phone{position:absolute;inset:0;margin:0 auto;display:flex;flex-direction:column;width:100%;max-width:460px;height:100%;background:var(--bg);overflow:hidden}
+@media(min-width:560px){
+  body{position:static;display:flex;align-items:center;justify-content:center;padding:18px}
+  .phone{position:relative;inset:auto;height:min(94vh,940px);border-radius:18px;box-shadow:0 18px 50px -12px rgba(11,20,26,.45);border:1px solid rgba(11,20,26,.08)}
+}
+
+.wa-top{flex:none;display:flex;align-items:center;gap:9px;padding:7px 10px;padding-top:calc(7px + env(safe-area-inset-top));background:var(--top);color:#fff;z-index:6}
+.wa-av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:1rem;position:relative}
+.wa-av img{width:100%;height:100%;object-fit:cover;object-position:center top;display:none}
+.wa-av.hasimg img{display:block}
+.wa-av.hasimg span{display:none}
+.who{min-width:0}
+.who b{display:block;font-size:.95rem;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{display:block;font-size:.72rem;opacity:.82;line-height:1.3}
+.wa-acts{margin-inline-start:auto;display:flex;gap:2px;flex:none}
+.ib{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.ib:hover{background:rgba(255,255,255,.14)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* قائمة */
+.menu{position:absolute;z-index:9;top:calc(56px + env(safe-area-inset-top));inset-inline-end:8px;min-width:196px;background:var(--in);border-radius:10px;box-shadow:0 10px 30px -6px rgba(11,20,26,.4);padding:6px;display:none;transform-origin:top left}
+.menu.on{display:block;animation:pop .16s ease-out}
+.menu button{display:block;width:100%;text-align:start;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--txt);font-size:.9rem;font-weight:600;cursor:pointer}
+.menu button:hover{background:rgba(0,0,0,.05)}
+html.dark .menu button:hover{background:rgba(255,255,255,.06)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+
+/* ============ تلميح النقط الثلاث ============ */
+.tip{position:absolute;z-index:12;top:calc(54px + env(safe-area-inset-top));inset-inline-end:8px;max-width:230px;background:#fff;color:#111b21;border-radius:10px;padding:9px 12px 9px 30px;font-size:.8rem;font-weight:700;line-height:1.5;box-shadow:0 8px 22px -8px rgba(11,20,26,.45);display:none;cursor:pointer;animation:tipIn .22s ease-out}
+.tip.on{display:block}
+.tip::before{content:"";position:absolute;top:-5px;inset-inline-end:16px;width:11px;height:11px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.tip .tip-x{position:absolute;inset-inline-end:4px;top:3px;width:22px;height:22px;border:0;background:none;color:#667781;font-size:1.05rem;line-height:1;cursor:pointer;border-radius:50%}
+.tip .tip-x:hover{background:rgba(0,0,0,.06)}
+html.dark .tip{background:#233138;color:#e9edef}
+html.dark .tip::before{background:#233138}
+html.dark .tip .tip-x{color:#8696a0}
+@keyframes tipIn{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+
+/* ============ الشات ============ */
+.wa-chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 8px 12px;display:flex;flex-direction:column;gap:3px;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 22% 28%,rgba(11,20,26,.035) 1.4px,transparent 1.6px),radial-gradient(circle at 72% 68%,rgba(11,20,26,.03) 1.4px,transparent 1.6px),radial-gradient(circle at 45% 85%,rgba(11,20,26,.025) 1.2px,transparent 1.4px);
+  background-size:58px 58px,74px 74px,46px 46px;background-position:0 0,20px 26px,10px 8px}
+html.dark .wa-chat{background-image:radial-gradient(circle at 22% 28%,rgba(255,255,255,.035) 1.4px,transparent 1.6px),radial-gradient(circle at 72% 68%,rgba(255,255,255,.03) 1.4px,transparent 1.6px),radial-gradient(circle at 45% 85%,rgba(255,255,255,.025) 1.2px,transparent 1.4px)}
+.wa-chat>.row:first-child,.wa-chat>.day:first-child{margin-top:auto}
+.day{align-self:center;background:var(--in);color:var(--mut);font-size:.7rem;font-weight:700;padding:5px 11px;border-radius:8px;margin:6px auto 8px;box-shadow:var(--shadow)}
+.row{display:flex;width:100%}
+.row.out{justify-content:flex-end}
+.b{max-width:85%;padding:6px 9px 5px;border-radius:8px;background:var(--in);color:var(--txt);font-size:.92rem;line-height:1.6;box-shadow:var(--shadow);position:relative;word-wrap:break-word;overflow-wrap:anywhere;animation:msg .16s ease-out}
+@keyframes msg{from{opacity:0;transform:translateY(6px)}}
+.in .b{border-top-right-radius:2px}
+.out .b{background:var(--out);border-top-left-radius:2px}
+.b b{font-weight:700}
+.b .t{display:flex;align-items:center;gap:3px;font-size:.65rem;color:var(--mut);margin:3px 0 -1px;direction:ltr;white-space:nowrap;justify-content:flex-start}
+.b .tk{width:15px;height:11px;fill:none;stroke:var(--tick);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.b img.ph{display:block;width:100%;max-height:270px;object-fit:cover;border-radius:6px;margin:-2px -3px 4px}
+.ty{display:flex;gap:4px;align-items:center;padding:11px 12px}
+.ty i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.55;animation:blink 1.1s infinite}
+.ty i:nth-child(2){animation-delay:.18s}.ty i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+/* أزرار الردود */
+.optb{padding:0;overflow:hidden}
+.opts{display:flex;flex-direction:column}
+.opts button{width:100%;padding:11px 10px;border:0;border-top:1px solid var(--line);background:none;color:var(--acc);font-size:.92rem;font-weight:700;cursor:pointer;text-align:center;transition:background .15s}
+.opts button:first-child{border-top:0}
+.opts button:hover{background:rgba(0,168,132,.09)}
+.opts button:disabled{opacity:.45;cursor:default}
+.opts button small{display:block;font-size:.72rem;font-weight:600;color:var(--mut);margin-top:1px}
+.optb .t{margin:2px 0 -1px;padding:0 8px 4px}
+
+/* ملخص داخل فقاعة */
+.sum{display:flex;flex-direction:column;margin-top:5px;border-top:1px solid var(--line)}
+.sum .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.sum .r:last-child{border-bottom:0}
+.sum .r span{color:var(--mut);font-weight:600;flex:none}
+.sum .r b{font-weight:700;text-align:end}
+
+/* التذكرة داخل الشات */
+.tk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -9px 8px;padding:8px 10px;background:rgba(0,168,132,.12);border-radius:8px 8px 0 0}
+.tk-head span{font-size:.78rem;font-weight:700;color:var(--acc)}
+.tk-head b{font-size:.86rem;font-weight:800}
+.tk-id{border:2px dashed var(--acc);border-radius:10px;padding:8px;text-align:center;background:rgba(0,168,132,.06);margin-bottom:8px}
+.tk-id small{display:block;font-size:.7rem;color:var(--mut);font-weight:700}
+.tk-id code{display:block;font:800 1.32rem/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;direction:ltr;color:var(--txt)}
+.tk-qr{display:flex;justify-content:center;margin-bottom:8px}
+.tk-qr img{width:132px;height:132px;background:#fff;padding:6px;border-radius:8px}
+.tk-state{display:flex;align-items:center;justify-content:center;gap:6px;margin:-2px 0 8px;padding:6px 8px;border-radius:8px;font-size:.8rem;font-weight:800}
+.tk-state.pend{background:#fff4e5;color:#b45309;border:1px solid #fcd9a8}
+.tk-state.ok{background:rgba(0,168,132,.14);color:#0a7a5f;border:1px solid rgba(0,168,132,.35)}
+.tk-state.demo{background:rgba(0,0,0,.05);color:var(--mut);border:1px solid var(--line)}
+html.dark .tk-state.pend{background:rgba(180,83,9,.18);color:#fbbf24;border-color:rgba(251,191,36,.3)}
+html.dark .tk-state.ok{background:rgba(0,168,132,.18);color:#4ade80;border-color:rgba(74,222,128,.3)}
+
+/* ============ شريط الكتابة ============ */
+.wa-bar{flex:none;position:relative;display:flex;align-items:flex-end;gap:7px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bar)}
+.wa-bar .round{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.wa-bar .round svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wa-bar .round.pulse{color:var(--acc);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.wa-field{flex:1;min-width:0;background:var(--field);border-radius:22px;padding:9px 14px;display:flex;box-shadow:var(--shadow)}
+.wa-field input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--txt);outline:none}
+.wa-field input::placeholder{color:var(--mut);opacity:.85}
+.wa-field input:disabled{cursor:not-allowed}
+.wa-send{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.wa-send:active{transform:scale(.94)}
+.wa-send svg{width:22px;height:22px;fill:currentColor}
+.wa-send[hidden]{display:none}
+
+/* اقتراح المحافظة */
+.sug{position:absolute;bottom:calc(100% - 2px);inset-inline:8px;max-height:190px;overflow-y:auto;background:var(--in);border-radius:10px;box-shadow:0 -8px 26px -8px rgba(11,20,26,.35);padding:5px;display:none;z-index:4}
+.sug.on{display:block}
+.sug button{display:block;width:100%;text-align:start;padding:9px 11px;border:0;border-radius:7px;background:none;color:var(--txt);font-size:.9rem;font-weight:600;cursor:pointer}
+.sug button:hover,.sug button.act{background:rgba(0,168,132,.12);color:var(--acc)}
+
+/* ============ قائمة منسدلة (رسالة قائمة واتساب) ============ */
+.sheet{position:absolute;inset:0;background:rgba(11,20,26,.5);display:none;z-index:20;align-items:flex-end}
+.sheet.on{display:flex;animation:fade .18s}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+.sheet .box{width:100%;background:var(--in);border-radius:16px 16px 0 0;max-height:72%;display:flex;flex-direction:column;animation:up .2s ease-out;padding-bottom:env(safe-area-inset-bottom)}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sheet .hd b{font-size:.95rem;font-weight:700}
+.sheet .hd button{border:0;background:none;color:var(--mut);font-size:1.4rem;line-height:1;cursor:pointer;width:30px;height:30px;border-radius:50%}
+.sheet .list{overflow-y:auto;padding:6px 6px 12px}
+.sheet .list button{display:block;width:100%;text-align:start;padding:12px;border:0;border-radius:9px;background:none;color:var(--txt);font-size:.95rem;font-weight:600;cursor:pointer}
+.sheet .list button:hover{background:rgba(0,168,132,.12);color:var(--acc)}
+
+
+/* ============ كارت الحجز الشهري ============ */
+.bk{--navy:#042335;--navy2:#001a26;--gold:#c9a03c;--gold2:#e3c072;--cream:#f8f5f0;--ink:#0b2231;
+  background:var(--cream);border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;position:relative;
+  box-shadow:0 3px 12px rgba(4,35,53,.14);direction:rtl}
+.bk-top{position:relative;padding:11px 12px 12px;background:radial-gradient(130% 100% at 0% 0%,#eaf0e6 0%,#f8f5f0 62%)}
+.bk-head{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.bk-photo{width:64px;height:64px;border-radius:50%;overflow:hidden;position:relative;flex:0 0 auto;
+  background:linear-gradient(160deg,#12506a,#042335);border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 -14px 18px -10px rgba(2,18,26,.75)}
+.bk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk-photo::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(to top,rgba(4,25,38,.88) 0%,rgba(4,25,38,.55) 14%,rgba(4,25,38,.18) 26%,rgba(4,25,38,0) 38%)}
+.bk-ph{color:var(--gold2);font-weight:800;font-size:19px}
+.bk-who{flex:1 1 auto;text-align:right;line-height:1.3;min-width:0}
+.bk-name{font-weight:800;font-size:15px;color:var(--ink)}
+.bk-sub{font-size:11px;color:#3f5a66;font-weight:700}
+.bk-year{font-size:11px;color:#8a6f2e;font-weight:800}
+.bk-atom{flex:0 0 auto;opacity:.9}
+.bk-plate{margin:10px 0 0;padding:7px 10px 7px 34px;border-radius:10px;background:var(--navy);border:1.5px solid var(--gold);
+  text-align:center;color:#fff;font-weight:800;font-size:15px;position:relative;z-index:2;overflow:hidden}
+.bk-pflask{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.75;line-height:0}
+.bk-pflask svg{width:24px;height:32px}
+.bk-fields{margin:10px 0 0;padding:4px 9px;border:1px solid rgba(4,35,53,.14);border-radius:12px;background:#fffdf8;position:relative}
+.bk-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed rgba(4,35,53,.25)}
+.bk-row:last-child{border-bottom:0}
+.bk-lab{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--ink)}
+.bk-val{flex:1 1 auto;min-width:0;border:1.2px dashed rgba(4,35,53,.45);border-radius:8px;padding:5px 8px;
+  font-size:12px;font-weight:800;color:#0a2a3c;background:#fff;text-align:center;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-foot{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--navy);color:#fff;position:relative;z-index:2}
+.bk-qr{flex:0 0 auto;background:#fff;padding:5px;border-radius:8px;line-height:0}
+.bk-qr img{display:block;width:84px;height:84px}
+.bk-id{flex:1 1 auto;text-align:right;min-width:0}
+.bk-id small{display:block;font-size:9.5px;color:#a9c3cf;font-weight:700}
+.bk-id code{display:block;font:800 14px/1.25 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;direction:ltr;color:var(--gold2)}
+.bk-ok{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;color:#042335;background:var(--gold2);border-radius:20px;padding:2px 9px}
+
+/* نسخة الـ PDF */
+.bk-lg{border-radius:0;border:0;box-shadow:none;background:transparent}
+.bk-lg .bk-top{padding:34px 34px 30px}
+.bk-lg .bk-head{gap:20px}
+.bk-lg .bk-photo{width:168px;height:168px;border-width:4px}
+.bk-lg .bk-photo::after{background:linear-gradient(to top,rgba(4,25,38,.6) 0%,rgba(4,25,38,.34) 14%,rgba(4,25,38,.1) 27%,rgba(4,25,38,0) 38%)}
+.bk-lg .bk-ph{font-size:46px}
+.bk-lg .bk-name{font-size:34px}
+.bk-lg .bk-sub{font-size:18px}
+.bk-lg .bk-year{font-size:18px}
+.bk-lg .bk-atom svg{width:78px;height:78px}
+.bk-lg .bk-plate{font-size:36px;padding:16px 90px;border-radius:16px;border-width:3px;margin-top:24px}
+.bk-lg .bk-pflask{left:26px}
+.bk-lg .bk-pflask svg{width:52px;height:70px}
+.bk-lg .bk-fields{margin-top:26px;padding:10px 26px;border-radius:20px;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.bk-lg .bk-row{padding:30px 0;gap:20px}
+.bk-lg .bk-lab{font-size:26px}
+.bk-lg .bk-val{font-size:26px;padding:20px 18px;border-radius:12px;border-width:2px}
+.bk-lg .bk-foot{padding:34px 30px;gap:26px}
+.bk-lg .bk-qr{padding:8px;border-radius:12px}
+.bk-lg .bk-qr img{width:190px;height:190px}
+.bk-lg .bk-id small{font-size:15px}
+.bk-lg .bk-id code{font-size:30px;letter-spacing:2px}
+.bk-lg .bk-ok{font-size:15px;padding:4px 16px;margin-top:8px}
+
+#pdfStage.bkstage{background:#f8f5f0;padding:0;display:flex;flex-direction:column}
+.bk-lg{display:flex;flex-direction:column;flex:1 1 auto;min-height:1123px}
+.bk-lg .bk-top{flex:0 0 auto}
+.bk-lg .bk-foot{flex:0 0 auto}
+
+/* ============ تذكرة PDF ============ */
+#pdfStage{position:fixed;left:-10000px;top:0;width:794px;height:1123px;background:#fff;direction:rtl;font-family:'Cairo',sans-serif;color:#0f1c33;display:flex;flex-direction:column}
+.p-head{background:linear-gradient(160deg,#0b2447,#13356b);color:#fff;padding:44px 52px 40px;display:flex;justify-content:space-between;align-items:flex-end}
+.p-head .b1{font-size:30px;font-weight:800;line-height:1.3}
+.p-head .b2{font-size:16px;opacity:.8;font-weight:600}
+.p-head .t{text-align:left;font-size:22px;font-weight:800;color:#7ee0c0;line-height:1.4}
+.p-head .t small{display:block;color:#fff;opacity:.75;font-size:14px;font-weight:600}
+.p-body{padding:40px 52px;flex:1;display:flex;flex-direction:column;gap:22px}
+.p-id{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 28px;border:3px dashed #0f8f6e;border-radius:22px;background:#e7f5f0}
+.p-id small{font-size:15px;font-weight:700;color:#5d6b82;display:block}
+.p-id code{display:block;font:800 46px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:5px;direction:ltr;color:#0b2447}
+.p-id img{width:150px;height:150px;background:#fff;padding:8px;border-radius:12px;border:1px solid #e2e8f0}
+.p-month{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:16px 22px;border:1.5px solid #e2e8f0;border-radius:18px;background:#f7f9fc}
+.p-month small{font-size:14px;color:#5d6b82;font-weight:700}
+.p-month b{font-size:24px;font-weight:800}
+.p-month em{font-size:13px;color:#5d6b82;font-weight:600;font-style:normal}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid #e2e8f0;border-radius:18px;overflow:hidden}
+.p-grid div{padding:16px 22px;border-bottom:1.5px solid #e2e8f0}
+.p-grid div:nth-child(odd){border-inline-start:1.5px solid #e2e8f0}
+.p-grid div.full{grid-column:1/-1;border-inline-start:0}
+.p-grid small{display:block;font-size:14px;color:#5d6b82;font-weight:700}
+.p-grid b{display:block;font-size:22px;font-weight:800;line-height:1.5}
+.p-st{display:flex;align-items:center;gap:22px}
+.stamp{border:4px solid #0f8f6e;color:#0f8f6e;border-radius:14px;padding:6px 24px;font-weight:800;font-size:28px;transform:rotate(-5deg)}
+.stamp.demo2{border-color:#b7791f;color:#b7791f}
+.stamp.pend{border-color:#0f766e;color:#0f766e}
+.p-st span{font-size:15px;font-weight:600;color:#5d6b82}
+.p-notes{font-size:16px;font-weight:600;line-height:1.9;color:#33476b;padding-inline-start:24px;margin:0}
+.p-foot{padding:18px 52px;background:#f2f5fa;font-size:13px;color:#5d6b82;font-weight:600;display:flex;justify-content:space-between;direction:rtl}
+.p-foot span:last-child{direction:ltr}
+@media print{body.printing>*:not(#pdfStage){display:none!important}body.printing{background:#fff;display:block;padding:0}body.printing #pdfStage{position:static;left:auto;margin:0 auto}@page{size:A4;margin:0}}
+
+
+
+/* أنيميشن البداية */
+#intro{position:fixed;inset:0;z-index:99;background:#3ddc97;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden;will-change:transform}
+#intro .ring{position:absolute;width:150px;height:150px;border-radius:50%;border:3px solid #b8f2d8;top:50%;left:50%;margin:-135px 0 0 -75px;opacity:0}
+#intro .pic{width:104px;height:104px;border-radius:50%;border:4px solid #b8f2d8;overflow:hidden;background:#0b2545;margin-bottom:22px}
+#intro .pic img{width:100%;height:100%;object-fit:cover;display:block}
+#intro h1{font-size:2.1rem;font-weight:900;line-height:1.3;text-align:center;margin:0}
+#intro h1 span{display:inline-block;margin:0 4px}
+#intro .sub{margin-top:12px;font-weight:800;color:#b8f2d8;font-size:.95rem}
+#intro .skip{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;border:2px solid rgba(255,255,255,.7);color:#fff;background:none;border-radius:18px;padding:5px 14px;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
+/* ============ الشكل الجديد: برتقالي دافي ============ */
+:root{
+  --top:#3ddc97;--bg:#effaf5;--in:#ffffff;--out:#0b2545;--txt:#0b2545;--mut:#4b6b63;
+  --line:#cdeadd;--acc:#0b2545;--tick:#b8f2d8;--field:#ffffff;--bar:#effaf5;--page:#effaf5;
+  --shadow:0 6px 18px -10px rgba(11,37,69,.35);--yel:#b8f2d8;--brown:#0b2545;
+}
+html.dark{
+  --top:#0f766e;--bg:#0a1a1a;--in:#0b2545;--out:#14746f;--txt:#e2f5ec;--mut:#8fbcae;
+  --line:#1c3a36;--acc:#b8f2d8;--tick:#b8f2d8;--field:#0b2545;--bar:#0a1a1a;--page:#0a1a1a;
+  --shadow:0 6px 18px -10px rgba(0,0,0,.6);
+}
+@media(min-width:560px){body{background:#dcf1e6}html.dark body{background:#061010}}
+.wa-top{flex-wrap:wrap;align-items:center;padding:14px 14px 22px;padding-top:calc(14px + env(safe-area-inset-top));border-radius:0 0 30px 30px;box-shadow:0 10px 24px -14px rgba(15,118,110,.7);position:relative;z-index:7}
+.wa-av{width:46px;height:46px;border:2.5px solid var(--yel);background:var(--brown);color:var(--yel)}
+.who b{font-size:1.02rem;font-weight:800}
+.who small{font-size:.76rem;opacity:.95}
+.hero-t{flex-basis:100%;order:5;font-size:1.65rem;font-weight:900;line-height:1.25;margin-top:6px;color:#fff}
+.ib{color:#fff}
+.wa-chat{background-image:none;background-color:var(--bg);padding:14px 14px 12px;gap:10px}
+.day{background:var(--brown);color:var(--yel);box-shadow:none;font-weight:800;padding:4px 14px;border-radius:20px}
+.b{border-radius:20px;padding:11px 15px 8px;box-shadow:var(--shadow);font-size:.97rem;max-width:92%}
+.in .b{border-top-right-radius:20px;border:2px solid var(--line)}
+.out .b{background:var(--brown);color:var(--yel);border-top-left-radius:20px;font-weight:800}
+.out .b .t{color:rgba(184,242,216,.7)}
+.b .t{display:none}
+.row.old{display:none}
+.optb{padding:0;overflow:visible;background:none;border:0;box-shadow:none;max-width:100%;width:100%}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:2px 0}
+.opts button{border:2px solid var(--line)!important;border-radius:18px;background:var(--in);color:var(--txt);padding:14px 8px;font-size:1rem;font-weight:800;box-shadow:var(--shadow)}
+.opts button:hover,.opts button:active{background:var(--yel);border-color:var(--brown)!important}
+.opts button small{color:var(--mut);font-weight:600;font-size:.74rem}
+.sum{border-top:2px dashed var(--line)}
+.sum .r{border-bottom:2px dashed var(--line)}
+.wa-bar{background:var(--bar);border-top:2px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.wa-field{border:2px solid var(--line);box-shadow:none;border-radius:18px}
+.wa-field:focus-within{border-color:var(--brown)}
+.wa-send{background:var(--brown);color:var(--yel);border-radius:16px}
+.wa-bar .round.pulse{color:var(--brown)}
+.menu button:hover{background:rgba(184,242,216,.3)}
+.sug button:hover,.sug button.act{background:var(--yel);color:var(--brown)}
+.sheet .list button:hover{background:var(--yel);color:var(--brown)}
+.tk-head{background:rgba(184,242,216,.5)}.tk-head span{color:var(--brown)}
+.tk-id{border-color:var(--brown);background:rgba(184,242,216,.25)}
+.tk-state.ok{background:rgba(184,242,216,.5);color:var(--brown);border-color:var(--brown)}
+
+/* شريط الخطوات + رجوع */
+#steps{display:none;flex:none;gap:8px;padding:12px 12px 4px;align-items:center;background:var(--bg)}
+#steps .chips{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+#steps .chips::-webkit-scrollbar{display:none}
+#steps.on{display:flex}
+#steps .chip{flex:none;border-radius:20px;padding:5px 12px;font-size:.78rem;font-weight:800;background:var(--in);border:2px dashed #a8d8c3;color:var(--mut)}
+#steps .chip.done{background:var(--brown);color:var(--yel);border:2px solid var(--brown)}
+#steps .chip.act{background:var(--yel);color:var(--brown);border:2px solid var(--brown)}
+#steps .back{flex:none;border:2px solid var(--brown);background:none;color:var(--brown);border-radius:20px;padding:5px 12px;font-size:.78rem;font-weight:900;cursor:pointer}
+#steps .back[hidden]{display:none}
+
+html.dark #steps .back{border-color:var(--yel);color:var(--yel)}
+.cfm{position:absolute;inset:0;background:rgba(11,37,69,.55);display:none;z-index:30;align-items:center;justify-content:center;padding:24px}
+.cfm.on{display:flex;animation:fade .15s}
+.cfm .box{background:var(--in);border-radius:24px;padding:20px;width:100%;max-width:340px;text-align:center;border:3px solid var(--brown)}
+.cfm h4{font-size:1.1rem;font-weight:900;margin-bottom:6px}
+.cfm p{font-size:.9rem;color:var(--mut);margin-bottom:16px}
+.cfm .rw{display:flex;gap:10px}
+.cfm .rw button{flex:1;border:2px solid var(--brown);border-radius:16px;padding:12px;font-weight:900;font-size:.95rem;cursor:pointer}
+.cfm .yes{background:var(--brown);color:var(--yel)}.cfm .no{background:var(--yel);color:var(--brown)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* نعناعي: نص غامق فوق الأخضر */
+.wa-top,.wa-top .who b,.wa-top .who small,.ib,.hero-t,#intro,#intro h1{color:#0b2545!important}
+#intro .skip{color:#0b2545;border-color:rgba(11,37,69,.6)}
+#intro .sub{color:#0b2545}
+#intro .ring,#intro .pic{border-color:#0b2545}
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+  <header class="wa-top">
+    <div class="wa-av" id="av"><img id="avImg" src="https://surveyheartmedia.s3.ap-south-1.amazonaws.com/files/cd0c33b0594e4433d1a8ca61f11ef7/6afb8e91a9ba5f7a43a0ec04/sh_1794871003376.jpg" alt="د. أحمد عماد"><span aria-hidden="true">أ</span></div>
+    <div class="who"><b>Dr. Ahmed Emad</b><small id="status"> Online</small></div>
+    <div class="wa-acts">
+      <button class="ib" id="themeBtn" type="button" aria-label="الوضع الليلي">
+        <svg viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="ib" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+    <div class="hero-t">احجز شهرك في دقيقة</div>
+  </header>
+
+  <div id="steps" aria-label="خطوات الحجز"></div>
+
+  <div class="tip" id="tip" role="status">
+    <span>لمزيد من الإضافات</span>
+    <button class="tip-x" id="tipX" type="button" aria-label="إغلاق التلميح">&times;</button>
+  </div>
+
+  <div class="menu" id="menuBox" role="menu">
+    <button type="button" data-act="verify">التحقق من حجز</button>
+    <button type="button" data-act="last">حالة حجزي</button>
+    <button type="button" data-act="new">حجز جديد</button>
+    <button type="button" data-act="theme">الوضع الليلي</button>
+    <button type="button" data-act="clear">مسح البيانات المحفوظة</button>
+  </div>
+
+
+  <div class="wa-chat" id="chat" aria-live="polite" aria-label="محادثة الحجز"></div>
+
+  <div class="sug" id="sug" role="listbox" aria-label="اقتراحات المحافظة"></div>
+
+  <div class="wa-bar">
+    <button class="round" id="clip" type="button" aria-label="إرفاق صورة">
+      <svg viewBox="0 0 24 24"><path d="M20 11.5 11.6 20a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.8 1.8 0 0 1-2.5-2.5l7.8-7.8"/></svg>
+    </button>
+    <div class="wa-field"><input id="msg" type="text" placeholder="اكتب رسالة" autocomplete="off" aria-label="اكتب رسالتك"></div>
+    <button class="wa-send" id="sendBtn" type="button" aria-label="إرسال" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l3.5 7.2L15 12l-8.5 1.3z"/></svg>
+    </button>
+  </div>
+  <div class="cfm" id="cfm" role="dialog" aria-modal="true"><div class="box"><h4>ترجع للخطوة اللي قبل؟</h4><p>إجابتك الحالية هتتمسح وهتسألك السؤال اللي قبله تاني.</p><div class="rw"><button type="button" class="yes" id="cfmYes">أيوه، ارجع</button><button type="button" class="no" id="cfmNo">لا، كمّل</button></div></div></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="اختيار">
+    <div class="box"><div class="hd"><b id="sheetTitle">اختار</b><button type="button" id="sheetX" aria-label="إغلاق">&times;</button></div><div class="list" id="sheetList"></div></div>
+  </div>
+  <input type="file" id="idFile" accept="image/*" hidden>
+</div>
+
+<div id="pdfStage" aria-hidden="true"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ======== الإعدادات ========
+  var CFG={
+    API:"https://script.google.com/macros/s/AKfycbxK0JFeoRCUEAJpGv2oUIW0HhNIkC66YJNNmJGmrpbMws1LpMIfbcdIF2P_H67ui2aJ1g/exec",
+    PREFIX:"AE27",
+    MONTH_FROM:"2026-09",
+    MONTH_TO:"2027-07",
+    WA:"201131313257",
+    TTL:6*60*60*1000
+  };
+  var DEMO=!CFG.API;
+  function $(i){return document.getElementById(i)}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function buzz(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function norm(t){return String(t).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim().toLowerCase()}
+  function digits(x){return String(x).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/\D/g,'')}
+
+  // ======== رقم الحجز ========
+  var AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  function chk(s){var t=0;for(var i=0;i<s.length;i++)t+=(AL.indexOf(s[i])+1)*(i+3);return AL[t%32]}
+  function makeId(){var b=new Uint8Array(5),s='';crypto.getRandomValues(b);for(var i=0;i<5;i++)s+=AL[b[i]%32];return CFG.PREFIX+'-'+s+chk(s)}
+  function validId(id){var m=new RegExp('^(?:'+CFG.PREFIX+'|CH27)-([2-9A-HJ-NP-Z]{5})([2-9A-HJ-NP-Z])$').exec(id);return !!m&&chk(m[1])===m[2]}
+  function uuid(){var b=new Uint8Array(12),s='';crypto.getRandomValues(b);b.forEach(function(x){s+=('0'+x.toString(16)).slice(-2)});return s}
+
+  // ======== الشهور (الحجز شهري) ========
+  var AR_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function cairoNow(){
+    try{
+      var t=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+      if(m)return {y:+m[1],m:+m[2],d:+m[3]};
+    }catch(e){}
+    var d=new Date();
+    return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()};
+  }
+  function monthLabel(v){
+    var p=/^(\d{4})-(\d{2})$/.exec(String(v||''));
+    return p?AR_M[+p[2]-1]+' '+p[1]:'';
+  }
+  // الشهر الحالي والشهر اللي بعده بس
+  function monthOptions(){
+    var n=cairoNow(),y=n.y,m=n.m,out=[];
+    for(var i=0;i<2;i++){
+      out.push({v:y+'-'+('0'+m).slice(-2),name:AR_M[m-1],year:y,cur:i===0});
+      m++;if(m>12){m=1;y++}
+    }
+    return out;
+  }
+
+  // ======== القوائم ========
+  var YEARS=[{v:'الصف الأول الثانوي',s:'علوم متكاملة'},{v:'الصف الثاني الثانوي',s:'كيمياء'},{v:'الصف الثالث الثانوي',s:'كيمياء · ثانوية عامة'}];
+  var EDUS=['أزهر','عام بكالوريا','أزهر بكالوريا'];
+  var LOCS=['الشبانات','العلاقمة','غزالة','البلد'];
+  var GOVS=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','الغربية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+  function subjectFor(year){return year===YEARS[0].v?'العلوم المتكاملة':'الكيمياء'}
+  // 6 مجموعات: كل سنة مقسومة سنتر / أونلاين
+  function groupFor(year,bk){
+    var g=year===YEARS[0].v?'أولى ثانوي':year===YEARS[1].v?'تانية ثانوي':year===YEARS[2].v?'تالتة ثانوي':'';
+    if(!g)return '';
+    return g+(bk==='اونلاين'?' أونلاين':' سنتر');
+  }
+  var NAME_TEST=/[^\u0621-\u063A\u0641-\u064A\u064B-\u0652\u0671\s]/;
+
+  // ======== الحالة ========
+  function blank(){return {name:'',sub:'',year:'',edu:'',bk:'سنتر',loc:'',grp:'',grpSet:false,month:'',ph:'',pp:'',gov:'',addr:'',photo:null,group:''}}
+  var S=blank(), rec=null, reqKey=uuid();
+  var mode='off', handler=null, busy=false, suggestOn=false;
+
+  // ======== أدوات الشات ========
+  var chat=$('chat'), typingEl=null;
+  function stamp(){try{return new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+  function toBottom(){chat.scrollTop=chat.scrollHeight+400}
+  var TICK='<svg class="tk" viewBox="0 0 16 11" aria-hidden="true"><path d="M10.8 1.2 4.4 7.6 1.9 5.1"/><path d="M15 1.2 8.6 7.6"/></svg>';
+  function rowIn(html){
+    var r=document.createElement('div');r.className='row in';
+    r.innerHTML='<div class="b">'+html+'<span class="t">'+stamp()+'</span></div>';
+    chat.appendChild(r);toBottom();return r;
+  }
+  function rowOut(html){
+    var r=document.createElement('div');r.className='row out';
+    r.innerHTML='<div class="b">'+html+'<span class="t">'+stamp()+TICK+'</span></div>';
+    chat.appendChild(r);toBottom();return r;
+  }
+  function dayDivider(t){var d=document.createElement('div');d.className='day';d.textContent=t;chat.appendChild(d);toBottom()}
+  function showTyping(){
+    if(typingEl)return;
+    typingEl=document.createElement('div');typingEl.className='row in';
+    typingEl.innerHTML='<div class="b ty"><i></i><i></i><i></i></div>';
+    chat.appendChild(typingEl);toBottom();
+    $('status').textContent='بيكتب...';
+  }
+  function hideTyping(){
+    if(typingEl){typingEl.remove();typingEl=null}
+    $('status').textContent='متصل الآن';
+  }
+  var gen=0; 
+  function say(list,cb){
+    var arr=list.slice(),my=gen;
+    (function step(){
+      if(my!==gen)return;
+      if(!arr.length){cb&&cb();return}
+      var html=arr.shift();
+      showTyping();
+      setTimeout(function(){
+        if(my!==gen)return;
+        hideTyping();rowIn(html);setTimeout(step,220);
+      },400);
+    })();
+  }
+  function addOpts(rows,cb){
+    var r=document.createElement('div');r.className='row in';
+    r.innerHTML='<div class="b optb"><div class="opts">'+rows.map(function(o,i){
+      return '<button type="button" data-i="'+i+'">'+esc(o.t)+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</button>';
+    }).join('')+'</div><span class="t">'+stamp()+'</span></div>';
+    chat.appendChild(r);toBottom();
+    r.querySelectorAll('button').forEach(function(b){
+      b.onclick=function(){
+        if(busy)return;
+        var o=rows[+b.dataset.i];
+        r.querySelectorAll('button').forEach(function(x){x.disabled=true});
+        bubbleTap(r);
+        rowOut(esc(o.t));buzz(8);
+        cb(o.v,o.t);
+      };
+    });
+    return r;
+  }
+  function bubbleTap(el){el.animate?el.animate([{transform:'scale(1)'},{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:160}):0}
+
+  function lockInput(ph){mode='off';$('msg').disabled=true;$('msg').placeholder=ph||'اختار من فوق';$('sendBtn').hidden=true}
+  function textInput(ph,val){
+    mode='text';$('msg').disabled=false;$('msg').type='text';$('msg').placeholder=ph||'اكتب رسالة';$('msg').value=val||'';$('sendBtn').hidden=false;
+    setTimeout(function(){try{$('msg').focus({preventScroll:true})}catch(e){}},60);
+  }
+
+  // ======== أنماط السؤال ========
+  function askText(o){
+    say(o.q,function(){
+      textInput(o.ph,o.val);
+      suggestOn=!!o.suggest;
+      handler=function(raw){
+        var v=o.clean?o.clean(raw):String(raw).trim();
+        if(!v&&o.required!==false){rowIn('محتاج إجابة هنا.');return false}
+        var e=o.check?o.check(v):'';
+        if(e){rowIn(esc(e));return false}
+        rowOut(esc(v===''?(o.emptyLabel||'تخطي'):v));
+        lockInput();suggestOn=false;$('sug').classList.remove('on');
+        o.ok(v);
+        return true;
+      };
+      if(o.skip){addOpts([{t:o.skip,v:''}],function(){handler('')})}
+    });
+  }
+  function askChoice(q,rows,cb){
+    say(q,function(){
+      lockInput('اختار من فوق');
+      addOpts(rows,function(v,label){cb(v,label)});
+    });
+  }
+
+  // ======== قائمة اختيار (رسالة قائمة) ========
+  function openSheet(title,rows,cb){
+    var sh=$('sheet');
+    $('sheetTitle').textContent=title||'اختار';
+    $('sheetList').innerHTML=rows.map(function(o,i){return '<button type="button" data-i="'+i+'">'+esc(o.t)+'</button>'}).join('');
+    sh.classList.add('on');
+    $('sheetList').querySelectorAll('button').forEach(function(b){
+      b.onclick=function(){
+        var o=rows[+b.dataset.i];
+        sh.classList.remove('on');buzz(8);
+        cb(o);
+      };
+    });
+  }
+  $('sheetX').onclick=function(){$('sheet').classList.remove('on')};
+  $('sheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+  function askList(q,rows,cb){
+    say(q,function(){
+      lockInput('اختار من القائمة');
+      var r=document.createElement('div');r.className='row in';
+      r.innerHTML='<div class="b optb"><div class="opts"><button type="button">اختار من القائمة</button></div><span class="t">'+stamp()+'</span></div>';
+      chat.appendChild(r);toBottom();
+      r.querySelector('button').onclick=function(){
+        if(busy)return;
+        openSheet('اختار من القائمة',rows,function(o){rowOut(esc(o.t));cb(o.v,o.t)});
+      };
+    });
+  }
+
+  // ======== خطوات الحجز ========
+  function stepName(){
+    askText({
+      q:['اكتب <b>اسمك بالكامل بالعربي</b> زي ما هيظهر في التذكرة.'],
+      ph:'الاسم ثلاثي',val:S.name,
+      check:function(v){
+        if(NAME_TEST.test(v))return 'اكتب الاسم بحروف عربية بس.';
+        if(v.split(/\s+/).filter(Boolean).length<2)return 'اكتب اسمك بالكامل (اسمين على الأقل).';
+        return '';
+      },
+      ok:function(v){S.name=v.replace(/\s+/g,' ').trim();save();stepYear()}
+    });
+  }
+  function stepYear(){
+    askChoice(['إنت في <b>سنة كام</b>؟'],[
+      {t:'الصف الأول الثانوي',s:'علوم متكاملة',v:'الصف الأول الثانوي'},
+      {t:'الصف الثاني الثانوي',s:'كيمياء',v:'الصف الثاني الثانوي'},
+      {t:'الصف الثالث الثانوي',s:'كيمياء · ثانوية عامة',v:'الصف الثالث الثانوي'}
+    ],function(v){
+      S.year=v;S.sub=subjectFor(v);S.group=groupFor(v,S.bk);save();
+      say(['تمام، المادة <b>'+esc(S.sub)+'</b>.'],stepEdu);
+    });
+  }
+  function stepEdu(){
+    askChoice(['<b>نوع التعليم</b>؟'],EDUS.map(function(e){return {t:e,v:e}}),function(v){S.edu=v;save();stepBk()});
+  }
+  function stepBk(){
+    askChoice(['هتحضر <b>سنتر</b> ولا <b>أونلاين</b>؟'],[
+      {t:'سنتر',s:'حضور في المكان',v:'سنتر'},
+      {t:'أونلاين',s:'من البيت',v:'اونلاين'}
+    ],function(v){S.bk=v;S.loc='';S.group=groupFor(S.year,v);save();(v==='اونلاين')?stepGrp():stepLoc()});
+  }
+  function stepLoc(){
+    askChoice(['<b>أي سنتر</b>؟'],LOCS.map(function(l){return {t:l,v:l}}),function(v){S.loc=v;save();stepGrp()});
+  }
+  function stepGrp(){
+    if(!GROUPS_PUB.length){stepMonth();return}
+    askChoice(['فيه <b>مجموعات خاصة</b> متاحة دلوقتي.','عايز تحجز في واحدة منها؟ (اختياري)'],
+      GROUPS_PUB.map(function(g){return {t:g,v:g}}).concat([{t:'كمّل عادي',s:'من غير مجموعة خاصة',v:''}]),
+      function(v){S.grp=v;S.grpSet=true;save();stepMonth()});
+  }
+  function stepMonth(){
+    var opts=monthOptions();
+    askChoice(['الحجز <b>شهري</b>: التذكرة بتاعت شهر واحد بس.','<b>تحجز شهر إيه؟</b>'],
+      opts.map(function(o){return {t:o.name,s:(o.cur?'الشهر الحالي':'الشهر الجاي')+' · '+o.year,v:o.v}}),
+      function(v){S.month=v;save();stepPh()});
+  }
+  function stepPh(){
+    askText({
+      q:['<b>رقم موبايلك</b>؟'],
+      ph:'01xxxxxxxxx',val:S.ph,
+      clean:function(x){return digits(x).slice(0,11)},
+      check:function(v){return /^01[0-9]{9}$/.test(v)?'':'الرقم لازم 11 رقم ويبدأ بـ 01.'},
+      ok:function(v){S.ph=v;stepPp()}
+    });
+  }
+  function stepPp(){
+    askText({
+      q:['<b>رقم ولي الأمر</b>؟'],
+      ph:'01xxxxxxxxx',val:S.pp,
+      clean:function(x){return digits(x).slice(0,11)},
+      check:function(v){
+        if(!/^01[0-9]{9}$/.test(v))return 'الرقم لازم 11 رقم ويبدأ بـ 01.';
+        if(v===S.ph)return 'رقم ولي الأمر لازم يختلف عن رقمك.';
+        return '';
+      },
+      ok:function(v){S.pp=v;stepGov()}
+    });
+  }
+  function stepGov(){
+    askText({
+      q:['<b>محافظتك</b> إيه؟'],
+      ph:'اكتب أول حروف المحافظة',val:S.gov,suggest:true,
+      check:function(v){
+        var hit=GOVS.filter(function(g){return norm(g)===norm(v)});
+        return hit.length?'':'محتاج تختار محافظة من القائمة اللي بتظهر فوق.';
+      },
+      ok:function(v){
+        S.gov=GOVS.filter(function(g){return norm(g)===norm(v)})[0];save();stepAddr();
+      }
+    });
+  }
+  function stepAddr(){
+    askText({
+      q:['<b>تفاصيل العنوان</b> (الحي / الشارع) - اختياري.'],
+      ph:'المدينة / الحي / الشارع',val:S.addr,required:false,skip:'تخطي',
+      ok:function(v){S.addr=String(v||'').trim();stepPhoto()}
+    });
+  }
+  function stepPhoto(){
+    say(['آخر خطوة: <b>صورة وش البطاقة الأمامي</b>.','دوس على المشبك اللي جنب الكتابة واختار الصورة. بتتصغر تلقائي قبل الرفع.','الصورة بتتحفظ للتأكد من الهوية بس، وبتشوفها الإدارة فقط، ومش بتظهر في التذكرة.'],function(){
+      lockInput('ارفع صورة البطاقة من المشبك');
+      mode='photo';
+      $('clip').classList.add('pulse');
+    });
+  }
+  function stepReview(){
+    $('clip').classList.remove('pulse');
+    var rows=[['الاسم',S.name],['المادة',S.sub],['السنة الدراسية',S.year],['نوع التعليم',S.edu],['المجموعة',S.grp||groupFor(S.year,S.bk)],['شهر الحجز',monthLabel(S.month)],['نوع الحجز',S.bk==='اونلاين'?'أونلاين':'سنتر - '+S.loc],['رقم الهاتف',S.ph],['رقم ولي الأمر',S.pp],['العنوان',S.gov+(S.addr?' - '+S.addr:'')],['صورة البطاقة','تم رفعها ✓']];
+    var html='<b>راجع بياناتك:</b><div class="sum">'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>';
+    say([html],function(){
+      askChoice(['بالموافقة دي إنت بتقرّ بصحة البيانات وموافق على استخدامها وصورة البطاقة للتحقق من الحجز بس.'],[
+        {t:'أوافق وأأكد الحجز',v:'ok'},
+        {t:'أبدأ من الأول',v:'reset'}
+      ],function(v){ if(v==='reset'){resetAll()}else{submit()} });
+    });
+  }
+
+
+  // ======== شريط الخطوات + زر الرجوع ========
+  var HIST=[],CUR='';
+  var CHIPS=[
+    {k:'name',l:'الاسم',st:['name'],v:function(){return S.name}},
+    {k:'year',l:'السنة',st:['year'],v:function(){return S.year}},
+    {k:'edu',l:'التعليم',st:['edu'],v:function(){return S.edu}},
+    {k:'bk',l:'الحجز',st:['bk','loc'],v:function(){return (S.bk==='اونلاين'||S.loc)?S.bk:''}},
+    {k:'grp',l:'المجموعة',st:['grp'],v:function(){return S.grpSet?(S.grp||'—'):''}},
+    {k:'month',l:'الشهر',st:['month'],v:function(){return S.month}},
+    {k:'ph',l:'رقمك',st:['ph'],v:function(){return S.ph}},
+    {k:'pp',l:'ولي الأمر',st:['pp'],v:function(){return S.pp}},
+    {k:'gov',l:'المحافظة',st:['gov','addr'],v:function(){return S.gov}},
+    {k:'photo',l:'البطاقة',st:['photo','review'],v:function(){return S.photo}}
+  ];
+  function renderSteps(){
+    var box=$('steps');
+    if(!CUR||CUR==='done'){box.className='';box.innerHTML='';return}
+    var h='<button type="button" class="back" id="backBtn"'+(HIST.length>1&&!busy?'':' hidden')+'>→ رجوع</button>';
+    h+='<div class="chips">';
+    CHIPS.filter(function(c){return c.k!=='grp'||GROUPS_PUB.length}).forEach(function(c){
+      var act=c.st.indexOf(CUR)>-1,done=!act&&!!c.v();
+      h+='<span class="chip'+(act?' act':done?' done':'')+'">'+(done?'✓ ':'')+c.l+'</span>';
+    });
+    h+='</div>';box.innerHTML=h;box.className='on';
+    var a=box.querySelector('.act'),cs=box.querySelector('.chips');if(a&&cs)try{cs.scrollLeft=a.offsetLeft-cs.clientWidth/2+a.offsetWidth/2-cs.offsetLeft}catch(e){}
+  }
+  function hideOld(){[].forEach.call(chat.children,function(r){r.classList.add('old')})}
+  function enterStep(name){
+    if(HIST[HIST.length-1]!==name)HIST.push(name);
+    CUR=name;
+    if(name!=='name')hideOld();
+    renderSteps();
+  }
+  var STEPS={name:'stepName',year:'stepYear',edu:'stepEdu',bk:'stepBk',loc:'stepLoc',grp:'stepGrp',month:'stepMonth',ph:'stepPh',pp:'stepPp',gov:'stepGov',addr:'stepAddr',photo:'stepPhoto',review:'stepReview'};
+  var STEPFN={};
+  function goBackStep(){
+    if(busy||HIST.length<2)return;
+    HIST.pop();                       // الخطوة الحالية
+    var prev=HIST.pop();              // اللي قبلها هتتسأل تاني
+    gen++;hideTyping();handler=null;suggestOn=false;$('sug').classList.remove('on');
+    $('clip').classList.remove('pulse');
+    var clr={year:function(){S.year='';S.sub='';S.group=''},edu:function(){S.edu=''},bk:function(){S.loc='';S.group='';S.grp='';S.grpSet=false},loc:function(){S.loc=''},grp:function(){S.grp='';S.grpSet=false},month:function(){S.month=''},photo:function(){S.photo=null}};
+    if(clr[prev])clr[prev]();
+    save();hideOld();
+    STEPFN[prev]();
+  }
+  $('steps').addEventListener('click',function(e){
+    if(e.target.closest('#backBtn')&&!busy&&HIST.length>1)$('cfm').classList.add('on');
+  });
+  $('cfmNo').onclick=function(){$('cfm').classList.remove('on')};
+  $('cfmYes').onclick=function(){$('cfm').classList.remove('on');goBackStep()};
+  $('cfm').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+
+
+  // لف خطوات الحجز علشان نسجّل الخطوة الحالية (للرجوع)
+  var _s={name:stepName,year:stepYear,edu:stepEdu,bk:stepBk,loc:stepLoc,grp:stepGrp,month:stepMonth,ph:stepPh,pp:stepPp,gov:stepGov,addr:stepAddr,photo:stepPhoto,review:stepReview};
+  stepName=function(){enterStep('name');_s.name()};
+  stepYear=function(){enterStep('year');_s.year()};
+  stepEdu=function(){enterStep('edu');_s.edu()};
+  stepBk=function(){enterStep('bk');_s.bk()};
+  stepLoc=function(){enterStep('loc');_s.loc()};
+  stepGrp=function(){enterStep('grp');_s.grp()};
+  stepMonth=function(){enterStep('month');_s.month()};
+  stepPh=function(){enterStep('ph');_s.ph()};
+  stepPp=function(){enterStep('pp');_s.pp()};
+  stepGov=function(){enterStep('gov');_s.gov()};
+  stepAddr=function(){enterStep('addr');_s.addr()};
+  stepPhoto=function(){enterStep('photo');_s.photo()};
+  stepReview=function(){enterStep('review');_s.review()};
+  STEPFN={name:function(){stepName()},year:function(){stepYear()},edu:function(){stepEdu()},bk:function(){stepBk()},loc:function(){stepLoc()},grp:function(){stepGrp()},month:function(){stepMonth()},ph:function(){stepPh()},pp:function(){stepPp()},gov:function(){stepGov()},addr:function(){stepAddr()},photo:function(){stepPhoto()},review:function(){stepReview()}};
+
+  // ======== التسجيل على السيرفر ========
+  function post(body){
+    return fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()});
+  }
+
+  var GROUPS_PUB=[];
+  try{post({action:'groupList'}).then(function(j){if(j&&j.ok&&j.list)GROUPS_PUB=j.list}).catch(function(){})}catch(e){}
+  async function submit(){
+    if(busy)return;
+    busy=true;CUR='done';renderSteps();lockInput('جارٍ تأكيد الحجز...');showTyping();
+    var base={action:'create',key:reqKey,name:S.name,sub:S.sub,year:S.year,edu:S.edu,group:S.grp||groupFor(S.year,S.bk),grp:S.grp||'',bk:S.bk,loc:S.bk==='اونلاين'?'':S.loc,month:S.month,monthLabel:monthLabel(S.month),ph:S.ph,pp:S.pp,gov:S.gov,addr:S.addr,photo:S.photo};
+    var out=null,errMsg='',dupId='';
+    try{
+      if(DEMO){await sleep(700);out={id:makeId(),status:'demo',at:new Date().toISOString()}}
+      else{
+        for(var t=0;t<3&&!out;t++){
+          var id=makeId(),res=await post(Object.assign({id:id},base));
+          if(res&&res.ok)out={id:res.id||id,status:(res.status==='confirmed'?'confirmed':'pending'),at:res.at||new Date().toISOString()};
+          else if(res&&res.error==='dup'){errMsg=(res.message||'فيه طلب بالفعل على الرقم ده في الشهر ده.');dupId=res.id||'';break}
+          else{errMsg=(res&&res.message)||'تعذّر إتمام الحجز، راجع البيانات وجرّب تاني.';break}
+        }
+      }
+    }catch(ex){errMsg='تعذّر الاتصال بالسيرفر. اتأكد من الإنترنت وجرّب تاني.'}
+    hideTyping();busy=false;
+    if(!out){
+      rowIn(esc(errMsg||'حصلت مشكلة، جرّب تاني.'));
+      if(dupId){
+        addOpts([{t:'شوف حالة الطلب',v:'chk'},{t:'حجز جديد',v:'new'}],function(v){ if(v==='chk')runVerify(dupId); else resetAll(); });
+      }else{
+        addOpts([{t:'أجرّب تاني',v:'retry'}],function(){submit()});
+      }
+      return;
+    }
+    rec={id:out.id,status:out.status,at:out.at,name:base.name,sub:base.sub,year:base.year,edu:base.edu,group:base.group,month:base.month,monthLabel:base.monthLabel,online:S.bk==='اونلاين',loc:base.loc};
+    try{localStorage.setItem('chem-last-ticket',JSON.stringify(rec))}catch(e){}
+    clearDraft();buzz([20,40,20]);
+    ticket();
+  }
+
+
+  // ======== كارت الحجز الشهري ========
+  var BK_ATOM='<svg width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18.5" stroke="#c9a03c" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="13" ry="5.4" stroke="#c9a03c" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="13" ry="5.4" stroke="#c9a03c" stroke-width="1.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="13" ry="5.4" stroke="#c9a03c" stroke-width="1.5" transform="rotate(-60 20 20)"/><circle cx="20" cy="20" r="2.4" fill="#c9a03c"/></svg>';
+  var BK_FLASK='<svg width="46" height="62" viewBox="0 0 60 80" fill="none" stroke="#0d3a4f" stroke-width="2.6" stroke-linejoin="round"><path d="M23 6h14M25 6v20L11 62a8 8 0 0 0 7 12h24a8 8 0 0 0 7-12L35 26V6"/><path d="M18 50h24" stroke="#c9a03c" stroke-width="3"/><path d="M15 62h30l3 6a5 5 0 0 1-4 6H16a5 5 0 0 1-4-6z" fill="#c9a03c" opacity=".22" stroke="none"/></svg>';
+  var BK_MICRO='<svg width="54" height="64" viewBox="0 0 70 84" fill="none" stroke="#0d3a4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M27 10h12v20H27z" fill="#0d3a4f" opacity=".15"/><path d="M24 10h18M33 30v8"/><path d="M18 44h30" stroke="#c9a03c" stroke-width="4"/><path d="M33 38v14"/><path d="M16 74h38" stroke-width="4"/><path d="M35 52v22"/><circle cx="33" cy="20" r="3" fill="#c9a03c" stroke="none"/></svg>';
+  var BK_FLASK_G='<svg viewBox="0 0 60 80" fill="none" stroke="#e3c072" stroke-width="2.6" stroke-linejoin="round"><path d="M23 6h14M25 6v20L11 62a8 8 0 0 0 7 12h24a8 8 0 0 0 7-12L35 26V6"/><path d="M18 50h24" stroke="#c9a03c" stroke-width="3"/></svg>';
+  var BK_PERSON='<svg width="34" height="34" viewBox="0 0 40 40" fill="#e3c072" opacity=".85"><circle cx="20" cy="15" r="7"/><path d="M6 38c0-7.7 6.3-14 14-14s14 6.3 14 14z"/></svg>';
+  var BK_DNA='<svg width="30" height="46" viewBox="0 0 34 54" fill="none" stroke="#0d3a4f" stroke-width="2.2" stroke-linecap="round"><path d="M9 4c16 8 16 18 0 26-16 8-16 18 0 20"/><path d="M25 4c-16 8-16 18 0 26 16 8 16 18 0 20"/><path d="M12 12h10M12 22h10M12 32h10M12 42h10" stroke="#c9a03c" stroke-width="1.6"/></svg>';
+  function bkRow(lab,val){return '<div class="bk-row"><span class="bk-lab">'+lab+'</span><span class="bk-val">'+esc(val||'-')+'</span></div>'}
+  function bkCard(j,lg){
+    var qr=qrUrl(j.id);
+    var grp=j.group||groupFor(j.year,(j.bk==='سنتر'?'سنتر':'اونلاين'));
+    return '<div class="bk'+(lg?' bk-lg':'')+'">'+
+      '<div class="bk-top">'+
+        '<div class="bk-head">'+
+          '<div class="bk-who"><div class="bk-name">د. أحمد عماد</div><div class="bk-sub">مدرس مادة '+esc(j.sub||'الكيمياء')+'</div><div class="bk-year">'+esc(j.year||'')+'</div></div>'+
+          '<div class="bk-atom">'+BK_ATOM+'</div>'+
+          '<div class="bk-photo"><span class="bk-ph">'+BK_PERSON+'</span><img src="doctor.jpg" alt="" onerror="this.style.display=\'none\'"></div>'+
+        '</div>'+
+        '<div class="bk-plate"><span class="bk-pflask">'+BK_FLASK_G+'</span>كارت حجز الشهرية</div>'+
+      '</div>'+
+      '<div class="bk-fields">'+
+        bkRow('اسم الطالب',j.name)+
+        bkRow('اسم المجموعة',grp)+
+        bkRow('اسم الشهر',j.monthLabel||monthLabel(j.month))+
+      '</div>'+
+      '<div class="bk-foot">'+
+        '<div class="bk-id"><small>رقم الحجز</small><code>'+esc(j.id)+'</code><span class="bk-ok">مؤكد ✓</span></div>'+
+        '<div class="bk-qr"><img src="'+qr+'" alt="QR رقم الحجز"></div>'+
+      '</div>'+
+    '</div>';
+  }
+
+  // ======== التذكرة ========
+  function verifyUrl(id){return location.origin+location.pathname+'?v='+id}
+  function qrUrl(url){try{var q=qrcode(0,'M');q.addData(url);q.make();return q.createDataURL(6,0)}catch(e){return ''}}
+  function fmtDate(iso){try{return new Date(iso).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}}
+  function waConfirmUrl(){
+    var r=rec;
+    var txt='حجز جديد\nالاسم: '+r.name+'\nالشهر: '+r.monthLabel+'\nالمادة: '+r.sub+'\nنوع الحجز: '+(r.online?'أونلاين':'سنتر - '+r.loc)+'\nرقم الحجز: '+r.id+'\nمحتاج تأكيد الحجز.';
+    return 'https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(txt);
+  }
+  function openWa(){window.open(waConfirmUrl(),'_blank')}
+  function ticket(){
+    var r=rec,qr=qrUrl(r.id);
+    var pend=r.status==='pending',demo=r.status==='demo';
+    if(!pend&&!demo){
+      say(['تم تأكيد حجزك.'],function(){
+        rowIn(bkCard(r,false));
+        lockInput('اختار من فوق');
+        addOpts([
+          {t:'تحميل التذكرة PDF',v:'pdf'},
+          {t:'مشاركة على واتساب',v:'share'},
+          {t:'طباعة التذكرة',v:'print'},
+          {t:'حجز جديد',v:'new'}
+        ],function(v){
+          if(v==='pdf')download(false);
+          else if(v==='share')download(true);
+          else if(v==='print')printTicket();
+          else resetAll();
+        });
+      });
+      return;
+    }
+    var rows=[['الاسم',r.name],['المادة',r.sub],['السنة الدراسية',r.year],['نوع التعليم',r.edu],['المجموعة',r.group||groupFor(r.year,r.online?'اونلاين':'سنتر')],['نوع الحجز',r.online?'أونلاين':'سنتر - '+r.loc]];
+    var lead=demo?'دي <b>تذكرة تجريبية</b> لأن السيرفر مش متوصل.':(pend?'حجزك <b>اتسجل</b>، بس لسه <b>مش مؤكد</b>.':'تم تأكيد حجزك.');
+    say([lead],function(){
+      rowIn('<div class="tk-head"><span>'+(pend?'إيصال طلب حجز':'تذكرة حجز')+'</span><b>'+esc(r.monthLabel)+'</b></div>'+
+        '<div class="tk-id"><small>رقم '+(pend?'الطلب':'الحجز')+'</small><code>'+esc(r.id)+'</code></div>'+
+        '<div class="tk-state '+(pend?'pend':demo?'demo':'ok')+'">'+(pend?'في انتظار التأكيد على واتساب':demo?'نسخة تجريبية':'مؤكد')+'</div>'+
+        (qr&&!pend?'<div class="tk-qr"><img src="'+qr+'" alt="QR للتحقق"></div>':'')+
+        '<div class="sum">'+rows.map(function(x){return '<div class="r"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>'+
+        '<div class="tk-note">'+(pend?'التذكرة دي مش صالحة للدخول قبل ما نأكد الحجز على واتساب.':(r.online?'هيوصلك رابط الحصة على واتساب قبل الموعد.':'اعرض التذكرة عند دخول الحصة في السنتر.'))+'</div>');
+      if(pend){
+        say(['ابعتلنا رقم الحجز على واتساب علشان نأكدهولك. أول ما يتأكد، حالة التذكرة هتتغير لـ <b>مؤكد</b>.'],function(){
+          lockInput('اختار من فوق');
+          addOpts([
+            {t:'ابعت الحجز على واتساب',v:'wa'},
+            {t:'تحميل الإيصال PDF',v:'pdf'},
+            {t:'حجز جديد',v:'new'}
+          ],function(v){
+            if(v==='wa')openWa();
+            else if(v==='pdf')download(false);
+            else resetAll();
+          });
+        });
+      }else{
+        lockInput('اختار من فوق');
+        addOpts([
+          {t:'تحميل التذكرة PDF',v:'pdf'},
+          {t:'مشاركة على واتساب',v:'share'},
+          {t:'طباعة التذكرة',v:'print'},
+          {t:'حجز جديد',v:'new'}
+        ],function(v){
+          if(v==='pdf')download(false);
+          else if(v==='share')download(true);
+          else if(v==='print')printTicket();
+          else resetAll();
+        });
+      }
+    });
+  }
+  function fillStage(r){
+    var pend0=r.status==='pending';
+    if(!pend0){
+      $('pdfStage').classList.add('bkstage');
+      $('pdfStage').innerHTML=bkCard(r,true);
+      return;
+    }
+    $('pdfStage').classList.remove('bkstage');
+    var isC=!r.online,demo=r.status==='demo',pend=r.status==='pending',url=verifyUrl(r.id),qr=qrUrl(r.id);
+    $('pdfStage').innerHTML=
+      '<div class="p-head"><div><div class="b1">د. أحمد عماد</div><div class="b2">كيمياء وعلوم متكاملة · دفعة 2027</div></div><div class="t">'+(pend?'إيصال طلب حجز':isC?'تذكرة دخول الحصة':'تأكيد حجز أونلاين')+'<small>'+(pend?'Booking Request Receipt':isC?'Class Entry Ticket':'Online Booking Confirmation')+'</small></div></div>'+
+      '<div class="p-body"><div class="p-id"><div><small>رقم '+(pend?'الطلب':'الحجز')+'</small><code>'+esc(r.id)+'</code></div>'+(qr&&!pend?'<img src="'+qr+'" alt="">':'')+'</div>'+
+      '<div class="p-month"><small>شهر الحجز</small><b>'+esc(r.monthLabel||monthLabel(r.month))+'</b><em>الحجز شهري: التذكرة صالحة لحضور شهر واحد فقط</em></div>'+
+      '<div class="p-grid"><div class="full"><small>اسم الطالب</small><b>'+esc(r.name)+'</b></div><div><small>المادة</small><b>'+esc(r.sub)+'</b></div><div><small>السنة الدراسية</small><b>'+esc(r.year)+'</b></div><div><small>نوع التعليم</small><b>'+esc(r.edu)+'</b></div><div><small>المجموعة</small><b>'+esc(r.group||groupFor(r.year,r.online?'اونلاين':'سنتر'))+'</b></div><div><small>نوع الحجز</small><b>'+(isC?'سنتر - '+esc(r.loc):'أونلاين')+'</b></div></div>'+
+      '<div class="p-st"><div class="stamp'+(demo?' demo2':pend?' pend':'')+'">'+(demo?'نسخة تجريبية':pend?'في انتظار التأكيد':'حجز مؤكد ✓')+'</div><span>تاريخ الإصدار: '+fmtDate(r.at)+'</span></div>'+
+      '<ul class="p-notes">'+(pend?'<li>التذكرة غير صالحة للدخول قبل تأكيد الحجز على واتساب.</li>':isC?'<li>أظهر هذه التذكرة (مطبوعة أو على الموبايل) عند دخول الحصة.</li>':'<li>سيتم إرسال رابط الحصة على واتساب قبل الموعد.</li>')+'<li>التذكرة صالحة لشهر '+esc(r.monthLabel||monthLabel(r.month))+' فقط.</li>'+(pend?'<li>بعد التأكيد على واتساب هتقدر تتحقق من الحجز برقمه.':'<li>للتحقق: امسح رمز QR أو أدخل رقم الحجز في صفحة التحقق.</li>')+'<li>التذكرة شخصية ولا يجوز تداولها.</li></ul></div>'+
+      '<div class="p-foot"><span>'+(pend?'إيصال طلب حجز - مش تذكرة دخول':'تذكرة إلكترونية صادرة من نظام الحجز')+'</span><span>'+esc(url)+'</span></div>';
+  }
+  function fileName(){return 'Ticket-'+rec.id+'.pdf'}
+  async function makePdf(){
+    if(!window.html2canvas||!window.jspdf)throw new Error('libs');
+    fillStage(rec);
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    var cv=await html2canvas($('pdfStage'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    pdf.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',0,0,210,297);
+    return pdf;
+  }
+  async function download(share){
+    try{
+      var pdf=await makePdf();
+      if(share){
+        var f=new File([pdf.output('blob')],fileName(),{type:'application/pdf'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'تذكرة الحجز',text:'رقم الحجز: '+rec.id});}
+        else{pdf.save(fileName());window.open('https://wa.me/'+CFG.WA+'?text='+encodeURIComponent('تأكيد حجز - '+rec.name+'\nشهر: '+rec.monthLabel+'\nرقم الحجز: '+rec.id+'\nرابط التحقق: '+verifyUrl(rec.id)),'_blank')}
+      }else pdf.save(fileName());
+    }catch(ex){
+      if(!ex||ex.name!=='AbortError'){rowIn('تعذّر إنشاء PDF هنا. هفتحلك الطباعة، اختار "حفظ كـ PDF".');printTicket()}
+    }
+  }
+  function printTicket(){fillStage(rec);document.body.classList.add('printing');setTimeout(function(){window.print()},150);window.addEventListener('afterprint',function(){document.body.classList.remove('printing')},{once:true})}
+
+  // ======== التحقق ========
+  function runVerify(id){
+    showTyping();
+    if(DEMO){setTimeout(function(){hideTyping();rowIn('التحقق محتاج رابط السيرفر (Apps Script) في الإعدادات.')},400);return}
+    fetch(CFG.API+(CFG.API.indexOf('?')>-1?'&':'?')+'action=verify&v='+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){
+      hideTyping();
+      if(!j.ok||!j.found){rowIn('× مفيش حجز بالرقم ده. راجع الرقم وجرّب تاني.');return}
+      var st=j.status||'pending',pend=st!=='confirmed';
+      var rows=[['الاسم',j.name],['المادة',j.sub],['السنة الدراسية',j.year],['نوع التعليم',j.edu],['المجموعة',j.group||groupFor(j.year,j.bk==='سنتر'?'سنتر':'اونلاين')],['نوع الحجز',j.bk==='سنتر'?'سنتر - '+j.loc:'أونلاين'],['تاريخ الطلب',fmtDate(j.at)]];
+      if(!pend){
+        rowIn(bkCard(j,false));
+      }else{
+        rowIn('<div class="tk-head"><span>إيصال طلب حجز</span><b>'+esc(j.monthLabel||monthLabel(j.month)||'')+'</b></div>'+
+          '<div class="tk-id"><small>رقم الطلب</small><code>'+esc(id)+'</code></div>'+
+          '<div class="tk-state pend">'+esc(statusText(st))+'</div>'+
+          '<div class="sum">'+rows.map(function(x){return '<div class="r"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>'+
+          (j.visits?'<div class="hint">مرات الحضور: '+j.visits+(j.last?' · آخر حضور: '+esc(fmtDate(String(j.last)+'T12:00:00')):'')+'</div>':''));
+      }
+      if(pend){
+        rowIn('الطلب ده لسه <b>مش مؤكد</b>. التأكيد بيحصل على واتساب من الإدارة، وبعدها بس تبقى التذكرة صالحة للدخول.');
+        addOpts([{t:'تحديث الحالة',v:'re'},{t:'حجز جديد',v:'new'}],function(v){ if(v==='re')runVerify(id); else resetAll(); });
+      }else{
+        rec={id:id,status:'confirmed',at:j.at,name:j.name,sub:j.sub,year:j.year,edu:j.edu,group:j.group||'',month:j.month,monthLabel:j.monthLabel||monthLabel(j.month),online:j.bk!=='سنتر',loc:j.loc};
+        try{localStorage.setItem('chem-last-ticket',JSON.stringify(rec))}catch(e){}
+        addOpts([{t:'تحميل التذكرة PDF',v:'pdf'},{t:j.bk==='سنتر'?'تسجيل حضور (للمشرف)':'تسجيل حضور الحصة',v:'ci'},{t:'حجز جديد',v:'new'}],function(v){
+          if(v==='pdf')download(false);
+          else if(v==='ci'){ if(j.bk==='سنتر')askPin(id); else askSessionCode(id); }
+          else resetAll();
+        });
+      }
+    }).catch(function(){hideTyping();rowIn('تعذّر الاتصال بالسيرفر. اتأكد من الإنترنت وجرّب تاني.')});
+  }
+  function startVerify(prefill){
+    clearChat();dayDivider('التحقق من حجز');
+    say(['اكتب <b>رقم الحجز</b> اللي في التذكرة (شكله '+CFG.PREFIX+'-XXXXXX) أو امسح الـ QR.'],function(){
+      textInput(CFG.PREFIX+'-XXXXXX',prefill||'');
+      handler=function(raw){
+        var id=String(raw).toUpperCase().replace(/[^A-Z0-9-]/g,'');
+        if(!validId(id)){rowIn('رقم غير صحيح. شكله '+CFG.PREFIX+'-XXXXXX');return false}
+        rowOut(esc(id));lockInput('بتحقق...');runVerify(id);return true;
+      };
+    });
+  }
+  function askPin(id){
+    say(['اكتب <b>رمز المشرف</b> لتسجيل الحضور.'],function(){
+      textInput('رمز المشرف','');
+      $('msg').type='password';
+      handler=function(raw){
+        var pin=String(raw).trim();
+        if(!pin){rowIn('اكتب الرمز.');return false}
+        rowOut('••••••');lockInput('بيسجل الحضور...');$('msg').type='text';
+        post({action:'checkin',id:id,pin:pin}).then(function(x){
+          if(x&&x.ok){rowIn('تم تسجيل الحضور ✓ (المرة رقم '+x.visits+')')}
+          else{rowIn(x&&x.error==='pin'?'الرمز غير صحيح.':'تعذّر التسجيل.')}
+        }).catch(function(){rowIn('تعذّر الاتصال بالسيرفر.')});
+        return true;
+      };
+    });
+  }
+
+  // ======== آخر حجز محفوظ ========
+  function lastTicket(){try{return JSON.parse(localStorage.getItem('chem-last-ticket')||'null')}catch(e){return null}}
+  function statusText(st){return st==='confirmed'?'مؤكد':st==='pending'?'في انتظار التأكيد':st==='demo'?'نسخة تجريبية':'غير معروف'}
+  function showLast(){
+    var l=lastTicket();
+    if(!l){rowIn('مفيش حجز محفوظ على الجهاز.');return}
+    say(['آخر طلب حجز محفوظ عندك:'],function(){
+      rowIn('<div class="sum"><div class="r"><span>رقم الطلب</span><b dir="ltr">'+esc(l.id)+'</b></div><div class="r"><span>الشهر</span><b>'+esc(l.monthLabel||monthLabel(l.month)||'-')+'</b></div><div class="r"><span>الحالة</span><b>'+esc(statusText(l.status))+'</b></div></div>');
+      addOpts([{t:'تحديث الحالة من السيرفر',v:'chk'},{t:'حجز جديد',v:'new'}],function(v){
+        if(v==='chk'){rowIn('بسأل السيرفر عن حالة الطلب...');runVerify(l.id)}
+        else resetAll();
+      });
+    });
+  }
+
+  // ======== المسودة ========
+  var KEY='chem-draft-v3';
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),n:S.name,s:S.sub,y:S.year,e:S.edu,b:S.bk,l:S.loc,m:S.month,g:S.gov}))}catch(e){}
+  }
+  function loadDraft(){
+    var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+    if(!d)return null;
+    if(!d.t||Date.now()-d.t>CFG.TTL){clearDraft();return null}
+    return d;
+  }
+  function clearDraft(){try{localStorage.removeItem(KEY)}catch(e){}}
+  function applyDraft(d){
+    S.name=(d.n||'').replace(NAME_TEST,'');S.sub=d.s||'';S.year=d.y||'';S.edu=d.e||'';S.bk=d.b||'سنتر';S.loc=d.l||'';
+    if(d.m&&monthLabel(d.m)){
+      var live=monthOptions().map(function(o){return o.v});
+      if(live.indexOf(d.m)>-1)S.month=d.m; // لو الشهر المحفوظ عدّى، نسأله تاني
+    }
+    if(S.year)S.sub=subjectFor(S.year);
+    if(d.g&&GOVS.indexOf(d.g)>-1)S.gov=d.g;
+  }
+
+  // ======== إعادة الضبط والبداية ========
+  function clearChat(){CUR='';HIST=[];gen++;chat.innerHTML='';typingEl=null;handler=null;busy=false;suggestOn=false;$('sug').classList.remove('on');hideTyping();lockInput('اختار من فوق')}
+  function resetAll(){
+    S=blank();rec=null;reqKey=uuid();clearDraft();$('clip').classList.remove('pulse');
+    start();
+  }
+  function resume(){
+    if(!S.name)return stepName();
+    if(!S.year)return stepYear();
+    S.sub=subjectFor(S.year);
+    if(!S.edu)return stepEdu();
+    if(!S.bk)return stepBk();
+    if(S.bk==='سنتر'&&!S.loc)return stepLoc();
+    if(!S.month)return stepMonth();
+    return stepPh();
+  }
+  function start(){
+    clearChat();
+    dayDivider('النهارده');
+    var d=loadDraft();
+    say(['أهلاً بيك، أنا مساعد <b>د. أحمد عماد</b>.','هسألك كام سؤال وأطلعلك <b>تذكرة الحجز</b> في الآخر.','الحجز بقى <b>شهري</b>، يعني التذكرة بتاعت شهر واحد بس.'],function(){
+      if(d&&d.n){applyDraft(d);rowIn('لقيت بيانات محفوظة من قبل، هنكمل عليها.');resume();return}
+      var l=lastTicket();
+      if(l&&l.status==='pending'){
+        rowIn('عندك طلب حجز لسه <b>مستني تأكيد</b> لشهر <b>'+esc(l.monthLabel||monthLabel(l.month)||'-')+'</b>.');
+        addOpts([{t:'شوف حالة الحجز',v:'show'},{t:'حجز جديد',v:'new'}],function(v){ if(v==='show')showLast(); else resetAll(); });
+        return;
+      }
+      stepName();
+    });
+  }
+
+  // ======== رفع صورة البطاقة ========
+  function compress(file){
+    return new Promise(function(res,rej){
+      var fr=new FileReader();
+      fr.onerror=function(){rej(new Error('read'))};
+      fr.onload=function(){
+        var im=new Image();
+        im.onerror=function(){rej(new Error('img'))};
+        im.onload=function(){
+          var M=1600,r=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*r),h=Math.round(im.height*r);
+          var c=document.createElement('canvas');c.width=w;c.height=h;
+          var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+          var q=.8,out=c.toDataURL('image/jpeg',q);
+          while(out.length>700000&&q>.4){q-=.1;out=c.toDataURL('image/jpeg',q)}
+          res(out);
+        };
+        im.src=fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  $('clip').addEventListener('click',function(){
+    if(mode!=='photo'){rowIn('مش محتاجين مرفقات دلوقتي.');return}
+    $('idFile').click();
+  });
+  $('idFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0];this.value='';
+    if(!f)return;
+    if(!/^image\//.test(f.type)){rowIn('الملف لازم يكون صورة.');return}
+    if(f.size>20*1024*1024){rowIn('الصورة كبيرة جدًا، اختار صورة أصغر.');return}
+    var wait=rowIn('بضغط الصورة...');
+    compress(f).then(function(d){
+      wait.remove();S.photo=d;$('clip').classList.remove('pulse');
+      rowOut('<img class="ph" src="'+d+'" alt="صورة البطاقة">');
+      lockInput('لحظة...');
+      setTimeout(stepReview,300);
+    }).catch(function(){wait.remove();rowIn('مقدرناش نقرأ الصورة، جرّب صورة تانية.')});
+  });
+
+  // ======== شريط الإدخال ========
+  function send(){
+    if(mode!=='text'||busy)return;
+    var raw=$('msg').value;
+    if(!String(raw).trim())return;
+    var keep=handler?handler(raw):true;
+    if(keep===false){$('msg').value=raw;return}
+    $('msg').value='';
+  }
+  $('sendBtn').addEventListener('click',send);
+  $('msg').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send()}});
+  $('msg').addEventListener('input',function(){
+    if(!suggestOn)return;
+    var q=norm(this.value),box=$('sug');
+    if(!q){box.classList.remove('on');box.innerHTML='';return}
+    var hits=GOVS.filter(function(g){return norm(g).indexOf(q)>-1}).slice(0,8);
+    box.innerHTML=hits.map(function(g){return '<button type="button">'+esc(g)+'</button>'}).join('');
+    box.classList.toggle('on',!!hits.length);
+    box.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('mousedown',function(e){e.preventDefault()});
+      b.addEventListener('click',function(){
+        $('msg').value=b.textContent;box.classList.remove('on');box.innerHTML='';
+        $('msg').focus();
+      });
+    });
+  });
+
+  // ======== لوحة المفاتيح (زي واتساب) ========
+  var app=$('app');
+  function fitViewport(){
+    var vv=window.visualViewport;
+    if(!vv||window.innerWidth>=560){app.style.height='';app.style.transform='';return}
+    var h=Math.round(vv.height),off=Math.round(vv.offsetTop),full=Math.round(document.documentElement.clientHeight);
+    if(h<full-40){ // الكيبورد مفتوح
+      app.style.height=h+'px';
+      app.style.transform=off?'translateY('+off+'px)':'';
+    }else{
+      app.style.height='';app.style.transform='';
+    }
+  }
+  function keepBottom(){fitViewport();setTimeout(toBottom,60);setTimeout(toBottom,220)}
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',keepBottom);
+    window.visualViewport.addEventListener('scroll',function(){fitViewport();toBottom()});
+  }
+  window.addEventListener('orientationchange',function(){setTimeout(keepBottom,250)});
+  $('msg').addEventListener('focus',keepBottom);
+  $('msg').addEventListener('blur',function(){setTimeout(fitViewport,120)});
+  document.addEventListener('focusin',function(e){if(e.target&&e.target.tagName==='INPUT')keepBottom()});
+
+  // ======== تلميح النقط الثلاث (مرة واحدة) ========
+  (function(){
+    var KEY='chem-tip-menu',done=false;
+    try{done=localStorage.getItem(KEY)==='1'}catch(e){}
+    if(done)return;
+    setTimeout(function(){
+      var t=$('tip');if(!t)return;
+      var hide=function(){
+        t.classList.remove('on');
+        try{localStorage.setItem(KEY,'1')}catch(e){}
+        document.removeEventListener('click',outside);
+      };
+      var outside=function(e){if(!t.contains(e.target))hide()};
+      t.classList.add('on');
+      $('tipX').addEventListener('click',function(e){e.stopPropagation();hide()});
+      t.addEventListener('click',hide);
+      $('menuBtn').addEventListener('click',hide);
+      setTimeout(function(){document.addEventListener('click',outside)},300);
+    },1100);
+  })();
+
+  // ======== الثيم والقائمة ========
+  function setTheme(dark){
+    document.documentElement.classList.toggle('dark',!!dark);
+    try{localStorage.setItem('chem-theme',dark?'1':'0')}catch(e){}
+  }
+  (function(){
+    var t=null;try{t=localStorage.getItem('chem-theme')}catch(e){}
+    setTheme(t==='1');
+  })();
+  $('themeBtn').addEventListener('click',function(){setTheme(!document.documentElement.classList.contains('dark'))});
+  $('menuBtn').addEventListener('click',function(e){
+    e.stopPropagation();
+    var m=$('menuBox'),on=m.classList.toggle('on');
+    this.setAttribute('aria-expanded',on?'true':'false');
+  });
+  document.addEventListener('click',function(e){
+    if(!$('menuBox').contains(e.target)){$('menuBox').classList.remove('on');$('menuBtn').setAttribute('aria-expanded','false')}
+  });
+  $('menuBox').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]');if(!b)return;
+    var act=b.dataset.act;
+    this.classList.remove('on');$('menuBtn').setAttribute('aria-expanded','false');
+    if(act==='verify')startVerify('');
+    else if(act==='last')showLast();
+    else if(act==='new')resetAll();
+    else if(act==='theme')setTheme(!document.documentElement.classList.contains('dark'));
+    else if(act==='clear'){clearDraft();rowIn('مسحت البيانات المحفوظة على الجهاز.');}
+  });
+
+
+  // ======== حضور الأونلاين بالكود / QR ========
+  function onlineCheckin(code,id){
+    post({action:'online',code:code,id:id}).then(function(j){
+      if(j&&j.ok)rowIn(j.dup?'حضورك مسجل بالفعل النهارده ✓':'تم تسجيل حضورك ✓');
+      else rowIn(esc((j&&j.message)||'تعذّر تسجيل الحضور.'));
+      addOpts([{t:'حجز جديد',v:'new'}],function(){resetAll()});
+    }).catch(function(){rowIn('تعذّر الاتصال بالسيرفر.')});
+  }
+  function askSessionCode(id){
+    say(['اكتب <b>كود الحضور</b> اللي المشرف باعته، أو امسح الـ QR بتاعه.','الكود شكله ON20261205-XXXX.'],function(){
+      textInput('ON20261205-XXXX','');
+      handler=function(raw){
+        var code=String(raw).toUpperCase().replace(/[^A-Z0-9-]/g,'');
+        if(code.length<10){rowIn('الكود مش مكتمل.');return false}
+        rowOut(esc(code));lockInput('بسجل الحضور...');
+        onlineCheckin(code,id);
+        return true;
+      };
+    });
+  }
+  function startOnline(code){
+    clearChat();dayDivider('حضور الحصة أونلاين');
+    var l=lastTicket();
+    say(['أهلاً بيك. كود الحضور: <b>'+esc(code)+'</b>','اكتب <b>رقم حجزك</b> اللي في التذكرة لتسجيل حضورك.'],function(){
+      textInput(CFG.PREFIX+'-XXXXXX',(l&&l.id)?l.id:'');
+      handler=function(raw){
+        var id=String(raw).toUpperCase().replace(/[^A-Z0-9-]/g,'');
+        if(!validId(id)){rowIn('رقم غير صحيح. شكله '+CFG.PREFIX+'-XXXXXX');return false}
+        rowOut(esc(id));lockInput('بسجل الحضور...');
+        onlineCheckin(code,id);
+        return true;
+      };
+    });
+  }
+
+  // ======== الأفاتار ========
+  (function(){
+    var im=$('avImg'),av=$('av');
+    im.onload=function(){if(im.naturalWidth)av.classList.add('hasimg')};
+    im.onerror=function(){av.classList.remove('hasimg')};
+    if(im.complete&&im.naturalWidth)av.classList.add('hasimg');
+  })();
+
+
+  // ======== أنيميشن البداية (مرة في الجلسة، فيه تخطي، وبيتلغى مع تقليل الحركة) ========
+  function introThen(go){
+    var seen=false;try{seen=sessionStorage.getItem('ae-intro')==='1'}catch(e){}
+    var calm=false;try{calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+    var probe=document.createElement('div');
+    if(seen||calm||!probe.animate){go();return}
+    try{sessionStorage.setItem('ae-intro','1')}catch(e){}
+    var el=document.createElement('div');el.id='intro';
+    el.innerHTML='<button type="button" class="skip">تخطي</button><div class="ring"></div><div class="pic"><img src="doctor.jpg" alt="" onerror="this.style.display=\'none\'"></div><h1><span>احجز</span><span>شهرك</span><br><span>في</span><span>دقيقة</span></h1><div class="sub">د. أحمد عماد · كيمياء</div>';
+    document.body.appendChild(el);
+    var E='cubic-bezier(.2,.8,.2,1)',fin=false,started=false,list=[];
+    function an(n,k,o){var a=n.animate(k,Object.assign({fill:'both',easing:E},o));list.push(a);return a}
+    function begin(){if(started)return;started=true;go()}
+    function done(){if(fin)return;fin=true;begin();list.forEach(function(a){try{a.cancel()}catch(e){}});if(el.parentNode)el.parentNode.removeChild(el)}
+    an(el.querySelector('.pic'),[{transform:'scale(.2)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:700});
+    an(el.querySelector('.ring'),[{transform:'scale(.6)',opacity:.9},{transform:'scale(2.4)',opacity:0}],{duration:900,delay:350,easing:'ease-out'});
+    [].forEach.call(el.querySelectorAll('h1 span'),function(sp,i){an(sp,[{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:450,delay:650+i*130})});
+    an(el.querySelector('.sub'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:400,delay:1350});
+    var out=an(el,[{transform:'none',borderRadius:'0 0 0 0'},{transform:'translateY(-102%)',borderRadius:'0 0 60px 60px'}],{duration:650,delay:2300,easing:'cubic-bezier(.7,0,.3,1)'});
+    out.onfinish=done;
+    setTimeout(begin,2400);            // الشات يبدأ وهو بيتكشف
+    el.querySelector('.skip').onclick=done;
+    setTimeout(done,4000);             // أمان: مهما حصل ما يعلقش
+  }
+
+  // ======== بداية ========
+  var qsParams=new URLSearchParams(location.search);
+  var qv=qsParams.get('v'),qs=qsParams.get('s');
+  if(qs){startOnline(String(qs).toUpperCase())}
+  else if(qv){startVerify(qv.toUpperCase())}
+  else introThen(start);
+})();
+</script>
+</body>
+</html>
